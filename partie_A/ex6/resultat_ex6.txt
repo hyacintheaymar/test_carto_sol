@@ -1,0 +1,14 @@
+=== EXERCICE 6.1 : LISTE DES ERREURS ===
+
+1. Mauvaise collection : 'COPERNICUS/S2' (TOA) → 'COPERNICUS/S2_SR_HARMONIZED' (Surface Reflectance). Sans correction atmosphérique, les indices sont faux.
+2. Faute de frappe : 'zones' au lieu de 'zone' dans filterBounds(). Provoque un NameError.
+3. Mauvaise plage de dates : '2024-01-01' à '2025-12-31' → '2024-11-01' à '2025-05-01' (saison sèche, date de fin exclusive).
+4. Moyenne au lieu de médiane : s2.mean() → s2.median(). La médiane est plus robuste aux nuages résiduels.
+5. NDVI inversé : normalizedDifference(['B4','B8']) → ['B8','B4']. Sinon la végétation a un NDVI négatif.
+6. Pas de facteur d'échelle : les bandes SR sont ×10000. Il faut diviser par 10000 avant les calculs.
+7. Échelle d'export incorrecte : scale=1000 (1 km) → scale=10 (10 m).
+8. maxPixels trop petit : maxPixels=100 → maxPixels=1e13. Sinon l'export échoue.
+9. Region manquant : ajouter region=zone dans Export.image.toDrive() pour limiter l'export à la zone d'étude.
+
+=== EXERCICE 6.2 : SCRIPT CORRIGÉ ===
+(Voir le script Python ci-dessus, avec masquage des nuages ajouté en bonus)

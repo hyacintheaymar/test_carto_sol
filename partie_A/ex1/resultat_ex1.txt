@@ -1,0 +1,69 @@
+Exercice 1.1
+
+Taille du fichier : 206 lignes, 14 colonnes
+
+Anomalies détectées :
+1. Colonne date_prelevement :
+- 3 formats de dates différents : JJ/MM/AAAA, AAAA-MM-JJ, JJ-MM-AA
+- Nécessite une harmonisation vers un format unique
+
+2. Colonne 'soc_unit' :
+   - 2 unités différentes : 'g/kg' et '%'
+   - Relation : 1% = 10 g/kg
+   - Nécessite une conversion pour harmoniser en g/kg
+
+3. Colonne 'source' :
+   - 2 types : 'measured' (mesures réelles) et 'modeled' (valeurs modélisées)
+   - Pour l'exercice 1.6, on ne gardera que 'measured'
+
+4. Autres anomalies :
+   - Colonne 'depth_cm' est de type str au lieu de float64
+   - 9 valeurs manquantes dans 'soc_gkg'
+   - 5 valeurs manquantes dans 'ph_h2o'
+
+1.2 - Doublons :
+- 6 doublons détectés et supprimés
+- Nombre de lignes finales : 200
+- Méthode : df.duplicated().sum() puis df.drop_duplicates()
+
+1.3 : HARMONISATION DU CARBONE ORGANIQUE ===
+- Règle appliquée : Les valeurs dont l'unité était '%' ont été multipliées par 10 pour être converties en 'g/kg' (car 1 % = 10 g/kg).
+- Nombre de lignes converties : 6.
+- Résultat final : La colonne 'soc_unit' a été uniformisée et ne contient plus que l'unité 'g/kg', ce qui rend les données de carbone comparables.
+
+1.4 - Coordonnées :
+- Inversions lat/lon corrigées : 3
+- Signes latitude corrigés : 0
+- Signes longitude corrigés : 0
+- Lignes écartées (coordonnées impossibles) : 2
+- Nombre de lignes restantes : 198
+
+Justification : Le Burkina Faso est dans l'hémisphère Nord (lat > 0) et à l'ouest
+de Greenwich (lon < 0). Zone A ~ (lon -0.55, lat 11.47), Zone B ~ (lon -1.08, lat 13.09).
+Méthode : on corrige d'abord les inversions lat/lon (quand lat ressemble à une longitude
+et vice-versa), puis on vérifie les signes, puis on écarte les points hors plage.
+Résultat : les 3 points problématiques étaient des inversions, pas des problèmes de signe.
+2 points restaient impossibles après correction et ont été écartés.
+
+1.5 - Valeurs aberrantes :
+- pH hors [3;11] -> NaN : 1 valeur
+- Carbone (soc_gkg) hors [0;100] g/kg -> NaN : 1 valeur
+- Conductivité (ec_dsm) hors [0;10] dS/m -> NaN : 1 valeur
+Justification : Ces bornes correspondent aux plages physico-chimiques réalistes
+pour des sols naturels. Les valeurs hors de ces intervalles sont probablement
+des erreurs de saisie ou de mesure.
+
+1.6 - Dates, filtrage et statistiques :
+- Dates harmonisées en format datetime unique (YYYY-MM-DD). 0 valeurs invalides (NaT).
+- Lignes 'modeled' exclues : 10
+- Nombre de lignes finales : 188
+
+Moyennes par zone :
+- Zone A : carbone = 7.22 g/kg, CE = 0.98 dS/m
+- Zone B : carbone = 6.05 g/kg, CE = 0.20 dS/m
+
+Pourquoi exclure 'modeled' d'un jeu de validation ?
+Les données 'modeled' sont des prédictions d'un modèle, pas des mesures réelles.
+Les utiliser pour valider un nouveau modèle crée une fuite de données (data leakage) :
+le modèle apprendrait à imiter les biais d'un autre modèle au lieu de prédire la réalité
+du terrain. Cela donnerait des performances artificiellement gonflées et non généralisables.

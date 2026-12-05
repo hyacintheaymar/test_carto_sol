@@ -1,0 +1,41 @@
+=== EXERCICE 5 : CNN PYTORCH ===
+
+5.1 - Chargement, normalisation et Dataset :
+- 200 vignettes de forme (6, 16, 16) : 6 bandes, 16×16 pixels
+- 168 points d'entraînement, 32 points de test
+- Normalisation : statistiques (moyenne, écart-type) calculées UNIQUEMENT sur le train
+- Classe Dataset PyTorch personnalisée retournant des tenseurs (6, 16, 16) et un scalaire
+
+5.2 - Architecture du CNN :
+- 3 blocs convolutifs (Conv2d → BatchNorm → ReLU → MaxPool/GlobalAvgPool)
+- Progression des filtres : 6 → 16 → 32 → 64
+- Couche de sortie : Linear(64, 1) sans activation (régression pure)
+- Nombre total de paramètres : 24 305
+- Justification : CNN léger car peu de données (168 points). Le pooling global réduit
+  drastiquement les paramètres pour éviter le surapprentissage.
+
+5.3 - Entraînement avec arrêt précoce :
+- Entraînement arrêté à l'epoch 39 sur 100 (patience = 10)
+- Meilleure perte de validation (Val Loss) : 0.4611
+- L'arrêt précoce a fonctionné : la perte de validation a cessé de diminuer vers l'epoch 29,
+  indiquant le début du surapprentissage. Le meilleur modèle a été sauvegardé automatiquement.
+
+5.4 - Évaluation et comparaison :
+- RMSE du CNN sur le test : 0.7923
+- R² du CNN sur le test : 0.6030
+- RMSE du Random Forest (Exercice 3) : 0.7680
+- R² du Random Forest (Exercice 3) : 0.6271
+
+Analyse :
+Les deux modèles ont des performances très proches. Le Random Forest est légèrement meilleur,
+ce qui est typique sur les petits jeux de données (168 points). Le CNN n'atteint pas son plein
+potentiel car :
+1. Peu de données d'entraînement (les CNN brillent avec des milliers d'exemples)
+2. Vignettes petites (16×16 pixels) limitant la capture de motifs complexes
+3. Le Random Forest est déjà très robuste sur les données tabulaires
+
+Pourquoi utiliser un CNN malgré tout ?
+- Le CNN capture le contexte spatial (voisinage 16×16), pas juste un point isolé
+- Il peut détecter des textures et motifs locaux (hétérogénéité du sol, transitions)
+- Avec plus de données, le CNN dépasserait probablement le Random Forest
+- Le CNN est plus adapté pour cartographier des phénomènes dépendant de la structure spatiale

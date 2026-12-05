@@ -1,0 +1,25 @@
+=== EXERCICE 7 : APPLICATION STREAMLIT ===
+
+Application créée avec succès : app.py dans partie_C/ex7/
+
+Fonctionnalités implémentées :
+1. Page d'accueil avec présentation du projet (objectif, zone d'étude, modèles testés)
+2. Exploration des données :
+   - Statistiques descriptives automatiques (count, mean, std, min, max, quartiles)
+   - Répartition des points : 100 en Zone A, 100 en Zone B (200 total)
+3. Visualisation interactive :
+   - Graphique scatter plot avec sélection dynamique de l'axe X (ph_h2o, ec_dsm, n_gkg, p_mgkg)
+   - Coloration par zone (A en bleu, B en orange) pour visualiser la séparation spatiale
+   - Interprétation automatique : la séparation entre zones justifie la validation spatiale
+4. Performances des modèles :
+   - Tableau comparatif : Modèle Naïf (RMSE=1.27, R²=0.00), Random Forest (RMSE=0.77, R²=0.63), CNN (RMSE=0.79, R²=0.60)
+   - Messages d'interprétation : RF plus robuste sur petit jeu de données, CNN capture le contexte spatial
+   - Leçon clé : validation aléatoire (R²=0.72) vs validation spatiale (R²=0.50)
+
+Captures d'écran : voir les 3 images jointes (app_page1.png, app_page2.png, app_page3.png)
+
+Choix techniques :
+- Streamlit choisi pour sa simplicité et son interactivité native
+- Matplotlib pour les graphiques (compatible Streamlit via st.pyplot)
+- Code robuste : détection automatique des colonnes disponibles pour éviter les KeyError
+- Layout "wide" pour une meilleure lisibilité

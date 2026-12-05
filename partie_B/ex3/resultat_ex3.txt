@@ -1,0 +1,28 @@
+=== EXERCICE 3 : RANDOM FOREST ===
+
+3.1 - Indices et séparation :
+- Indices calculés : NDVI, BSI, SI à partir des bandes b2, b3, b4, b8, b11, b12
+- Points d'entraînement : 168
+- Points de test : 32
+
+3.2 - Modèle naïf :
+- Moyenne du carbone (train) : 6.61 g/kg
+- RMSE du modèle naïf sur le test : 1.27 g/kg
+
+3.3 - Random Forest :
+- RMSE sur le test : 0.77 g/kg
+- R² sur le test : 0.63
+- Le modèle est nettement meilleur que le modèle naïf (RMSE réduit de 40%).
+
+3.4 - Validation croisée spatiale (5 plis) :
+- R² par pli : pli 0 = 0.56, pli 1 = 0.20, pli 2 = 0.72, pli 3 = 0.61, pli 4 = 0.38
+- Moyenne des R² : 0.50
+- Écart-type : 0.18
+
+3.5 - Interprétation :
+1. Le modèle est meilleur que le naïf : RMSE RF (0.77) < RMSE Naïf (1.27) et R² > 0.
+2. Les performances ne sont pas stables : l'écart-type de 0.18 montre que certaines zones
+   géographiques sont plus difficiles à prédire que d'autres (ex: pli 1 avec R²=0.20).
+3. Conclusion : le Random Forest apprend bien les relations spectrales, mais la validation
+   spatiale révèle des limites de généralisation. Le modèle performe bien globalement mais
+   peut échouer sur certaines zones spécifiques, ce qui est typique en cartographie des sols.

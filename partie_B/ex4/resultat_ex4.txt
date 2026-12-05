@@ -1,0 +1,49 @@
+=== EXERCICE 4 : VALIDATION SPATIALE ET INTERPRÉTATION ===
+
+4.1 - Validation aléatoire vs spatiale :
+- R² validation aléatoire (5 plis) : 0.72 (plis entre 0.60 et 0.80)
+- R² validation spatiale (5 plis par fold_id) : 0.50 (plis entre 0.20 et 0.72)
+- Écart : 0.22 (la validation aléatoire surestime les performances de 45%)
+
+Explication : La validation aléatoire mélange tous les points au hasard. En cartographie
+des sols, des points proches géographiquement ont des valeurs très similaires
+(autocorrélation spatiale). Si on mélange au hasard, des points voisins se retrouvent
+à la fois dans l'entraînement et le test. Le modèle "reconnaît" alors ces zones et
+semble très performant, mais c'est une illusion : il ne sait pas prédire sur de
+nouvelles zones inconnues. C'est comme apprendre par cœur les réponses d'un quiz
+au lieu de comprendre la leçon.
+
+4.2 - Ajout de lon/lat :
+- R² validation aléatoire avec lon/lat : 0.75 (légère augmentation de +0.03)
+- R² validation spatiale avec lon/lat : 0.54 (légère augmentation de +0.04)
+
+Conclusion : Ajouter lon/lat gonfle artificiellement les performances en validation
+aléatoire (le modèle mémorise la géographie), mais n'aide que modestement en validation
+spatiale (car les coordonnées des plis de validation sont différentes de l'entraînement).
+Il ne faut JAMAIS utiliser les coordonnées comme variables en cartographie, car le modèle
+ne généralise pas bien à de nouvelles zones géographiques.
+
+4.3 - Importance par permutation (sur le jeu de test) :
+Top 3 variables :
+1. b12 (SWIR2) : 0.6513 - Très importante, sensible à l'humidité du sol et à la minéralogie
+2. rain (pluie) : 0.2842 - Logique, la pluie influence la productivité végétale et le carbone
+3. dem (altitude) : 0.1919 - Logique, le relief influence l'érosion et l'accumulation
+
+Plausibilité pédologique : Ces variables sont cohérentes. Le SWIR2 capture des informations
+sur l'humidité et la composition minérale du sol, directement liées au carbone organique.
+La pluie et l'altitude sont des facteurs environnementaux classiques en pédologie.
+Note : BSI et NDVI ne sont pas dans le top 3, ce qui suggère que le Random Forest trouve
+des relations non-linéaires dans les bandes brutes que les indices linéaires ne capturent pas.
+
+4.4 - Explication simple (pour un non-spécialiste) :
+La validation croisée aléatoire mélange tous les points au hasard. En cartographie des sols,
+des points proches géographiquement ont des valeurs très similaires (autocorrélation spatiale).
+Si on mélange au hasard, des points voisins se retrouvent à la fois dans l'entraînement et le
+test. Le modèle "reconnaît" alors ces zones et semble très performant, mais c'est une illusion :
+il ne sait pas prédire sur de nouvelles zones inconnues. C'est comme apprendre par cœur les
+réponses d'un quiz au lieu de comprendre la leçon.
+
+La validation spatiale, elle, entraîne le modèle sur certaines zones géographiques et le teste
+sur d'autres zones complètement différentes. Cela simule la vraie utilisation du modèle :
+prédire le carbone dans une région où on n'a pas fait de mesures. C'est la méthode à utiliser
+dans le mémoire pour avoir une estimation réaliste des performances.

@@ -1,0 +1,47 @@
+=== EXERCICE 2.1 : CHARGEMENT ET REPROJECTION ===
+- CRS initial : EPSG:4326 (WGS84, en degrés)
+- CRS après reprojection : EPSG:32630 (UTM 30N, en mètres)
+
+Pourquoi reprojeter avant de calculer des distances ?
+EPSG:4326 est un système géographique exprimé en degrés. Un degré de longitude ne
+représente pas la même distance en mètres selon la latitude (il diminue en allant vers
+les pôles). EPSG:32630 (UTM 30N) est un système projeté exprimé en mètres, ce qui permet
+de calculer des distances euclidiennes précises et cohérentes.
+
+=== EXERCICE 2.2 : DISTANCE ===
+- Distance entre A001 et A002 : 482.37 mètres
+
+=== EXERCICE 2.3 : MÉTADONNÉES RASTER ZONE A ===
+- CRS : EPSG:32630 (UTM 30N, en mètres)
+- Résolution : 20 x 20 mètres par pixel
+- Dimensions : 150 x 150 pixels
+- Nombre de bandes : 9
+- Noms des bandes : B2, B3, B4, B8, B11, B12 (réflectance Sentinel-2), dem (altitude), slope (pente), rain (pluie).
+
+=== EXERCICE 2.4 : CALCUL DES INDICES ===
+- NDVI (végétation) : Min=0.1092, Max=0.2994, Moyenne=0.1910
+- BSI (sol nu) : Min=0.1430, Max=0.2566, Moyenne=0.2043
+- SI (salinité) : Min=0.1020, Max=0.1814, Moyenne=0.1407
+- Le BSI a été sauvegardé dans 'zoneA_BSI.tif' en conservant le géoréférencement (CRS, résolution, origine) via le 'profile' de rasterio.
+
+=== EXERCICE 2.5 : EXTRACTION PAR POINT ===
+- 200 points extraits des rasters (zoneA_stack.tif et zoneB_stack.tif).
+- Pour chaque point, les 9 bandes ont été extraites et les 3 indices (NDVI, BSI, SI) calculés.
+- Méthode : conversion des coordonnées UTM en indices de ligne/colonne du raster via rasterio.index(), puis lecture de la valeur du pixel.
+
+=== EXERCICE 2.6 : MOYENNES PAR ZONE ET CORRÉLATIONS ===
+Moyennes par zone :
+- Zone A : NDVI=0.1936, BSI=0.2054, SI=0.1389, pluie=874.45 mm
+- Zone B : NDVI=0.2093, BSI=0.2060, SI=0.1301, pluie=655.46 mm
+
+Corrélations :
+- Carbone (soc_gkg) / BSI : -0.4796 (négative)
+- CE (ec_dsm) / SI : 0.3461 (positive)
+
+Commentaire :
+1. La corrélation négative entre carbone et BSI est logique : plus le sol est nu (BSI élevé),
+   moins il y a de matière organique. La végétation et l'humus réduisent l'exposition du sol nu.
+2. La corrélation positive entre CE et SI est cohérente : les sels augmentent la conductivité
+   électrique du sol, et le SI capte cette signature spectrale.
+3. Ces corrélations confirment que les indices satellitaires sont de bons prédicteurs pour
+   cartographier les propriétés du sol à grande échelle.

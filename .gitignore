@@ -1,0 +1,5 @@
+env_carto/
+.venv/
+__pycache__/
+*.py[cod]
+.streamlit/secrets.toml
